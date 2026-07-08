@@ -1,0 +1,26 @@
+{
+  "name": "stockpilot-worker",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx --env-file=.env --watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bullmq": "^5.56.3",
+    "ioredis": "^5.6.1",
+    "nodemailer": "^9.0.3",
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "^8.0.1",
+    "@types/pg": "^8.15.4",
+    "tsx": "^4.19.4",
+    "typescript": "5.9.3",
+    "vitest": "^3.2.3"
+  }
+}
