@@ -113,9 +113,11 @@ export async function processCampaignSendJob(job: Job<CampaignSendJobPayload>): 
       auth: { user: smtpConfig.user, pass: smtpConfig.password },
     });
 
+    const resolvedBody = body.replace(/src="\/uploads\//g, `src="${env.backendBaseUrl}/uploads/`);
+
     for (const recipient of recipients) {
       try {
-        await transporter.sendMail({ from: smtpConfig.user, to: recipient.email, subject, html: body });
+        await transporter.sendMail({ from: smtpConfig.user, to: recipient.email, subject, html: resolvedBody });
         await db.query(
           `UPDATE campaign_recipients SET sent_at = NOW() WHERE campaign_id = $1 AND email = $2`,
           [campaignId, recipient.email],
